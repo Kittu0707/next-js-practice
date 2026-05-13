@@ -42,8 +42,8 @@ export default function Navbar() {
             <div className="w-8 h-8 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-lg flex items-center justify-center shadow-sm group-hover:shadow-blue-200 transition-shadow">
               <Shield className="w-4 h-4 text-white" />
             </div>
-            <span className="text-xl font-bold text-slate-900">
-              Insure<span className="text-blue-600">Flow</span>
+            <span className={`text-xl font-bold transition-colors ${isScrolled ? 'text-slate-900' : 'text-white'}`}>
+              Insure<span className="text-blue-500">Flow</span>
             </span>
           </Link>
 
@@ -52,10 +52,10 @@ export default function Navbar() {
               <Link
                 key={link.label}
                 href={link.href}
-                className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+                className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 hover:scale-105 hover:bg-white hover:text-blue-500 ${
                   pathname === link.href
-                    ? 'text-blue-600 bg-blue-50'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                    ? isScrolled ? 'text-blue-600 bg-blue-50' : 'text-white bg-white/15'
+                    : isScrolled ? 'text-slate-600' : 'text-white/85'
                 }`}
               >
                 {link.label}
@@ -66,7 +66,7 @@ export default function Navbar() {
           <div className="hidden md:flex items-center gap-3">
             <Link
               href="#"
-              className="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors"
+              className={`text-sm font-medium transition-colors ${isScrolled ? 'text-slate-600 hover:text-slate-900' : 'text-white/85 hover:text-white'}`}
             >
               Sign In
             </Link>
@@ -80,7 +80,7 @@ export default function Navbar() {
 
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors"
+            className={`md:hidden p-2 rounded-lg transition-colors ${isScrolled ? 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' : 'text-white hover:bg-white/10'}`}
             aria-label="Toggle menu"
           >
             {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
