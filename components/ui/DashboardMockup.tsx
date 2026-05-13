@@ -22,9 +22,11 @@ const statusStyles: Record<string, string> = {
 export default function DashboardMockup() {
   return (
     <div className="relative">
-      <div className="absolute inset-0 bg-blue-500/20 blur-3xl rounded-3xl" />
+      <div className="absolute inset-0 bg-blue-500/30 blur-3xl rounded-3xl" />
 
-      <div className="relative bg-slate-900/90 backdrop-blur-sm border border-slate-700/60 rounded-2xl p-5 shadow-2xl">
+      {/* Gradient highlighted border wrapper */}
+      <div className="relative p-[1.5px] rounded-2xl bg-gradient-to-br from-blue-400/90 via-indigo-400/60 to-blue-600/90 shadow-[0_0_60px_rgba(59,130,246,0.45),0_25px_60px_rgba(0,0,0,0.5)]">
+      <div className="relative bg-slate-900/95 backdrop-blur-sm rounded-2xl p-5">
         <div className="flex items-center gap-2 mb-4 pb-4 border-b border-slate-700/50">
           <div className="flex gap-1.5">
             <div className="w-3 h-3 rounded-full bg-red-500/70" />
@@ -95,6 +97,7 @@ export default function DashboardMockup() {
             ))}
           </div>
         </div>
+      </div>
       </div>
     </div>
   )
